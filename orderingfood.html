@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🍕 Ordering Food – Online Worksheet</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f7fb;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            max-width: 820px;
+            width: 100%;
+            background: white;
+            padding: 25px 30px;
+            border-radius: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+            border: 3px solid #3498db;
+        }
+        h1 {
+            text-align: center;
+            color: #2980b9;
+            font-size: 28px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        h2 {
+            font-size: 19px;
+            color: #2c3e50;
+            border-bottom: 2px dashed #3498db;
+            padding-bottom: 6px;
+            margin-top: 25px;
+        }
+        .task {
+            background: #f8fcff;
+            padding: 15px 18px;
+            border-radius: 20px;
+            margin-bottom: 20px;
+            border-left: 5px solid #3498db;
+        }
+        label, p {
+            font-size: 17px;
+            line-height: 1.9;
+        }
+        input[type="text"] {
+            padding: 8px 12px;
+            font-size: 16px;
+            border: 2px solid #d5dce0;
+            border-radius: 12px;
+            margin: 4px 6px 8px 0;
+            background: white;
+            transition: 0.2s;
+        }
+        input[type="text"]:focus {
+            border-color: #3498db;
+            outline: none;
+            box-shadow: 0 0 0 3px #d6eaf8;
+        }
+        .short-input {
+            width: 60px;
+            text-align: center;
+        }
+        .order-input {
+            width: 200px;
+        }
+        .btn {
+            background: #2980b9;
+            color: white;
+            border: none;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 14px 30px;
+            border-radius: 40px;
+            cursor: pointer;
+            margin: 20px 0 10px 0;
+            box-shadow: 0 4px 0 #1a5276;
+            transition: 0.1s;
+            width: 100%;
+        }
+        .btn:hover {
+            background: #1f6a93;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #1a5276;
+        }
+        .btn:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #1a5276;
+        }
+        .result {
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            padding: 15px;
+            background: #eafaf1;
+            border-radius: 30px;
+            border: 2px solid #27ae60;
+            margin-top: 15px;
+            display: none;
+        }
+        .result.show {
+            display: block;
+        }
+        .hint {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-top: 6px;
+            background: #f4f6f7;
+            padding: 6px 12px;
+            border-radius: 10px;
+        }
+        .phrase-box {
+            background: #ebf5fb;
+            padding: 12px 18px;
+            border-radius: 16px;
+            font-size: 16px;
+            line-height: 2.4;
+            border: 1px solid #aed6f1;
+        }
+        .match-line {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 0;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 15px; }
+            input[type="text"] { width: 120px; }
+            .order-input { width: 150px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app">
+
+    <h1>🍕 Ordering Food <span style="font-size:20px;">📝 Worksheet</span></h1>
+    <p style="text-align:center; color:#5d6d7e;">👋 Fill in the answers. Click <strong>«Check»</strong> at the end!</p>
+
+    <!-- ==================== ЗАДАНИЕ 1: MATCHING ==================== -->
+    <div class="task">
+        <h2>📌 1. Match the phrase with its meaning (1–10)</h2>
+        <div class="phrase-box">
+            1. What would you like? → <input type="text" class="short-input" id="m1" placeholder="буква"> &nbsp;
+            2. I'd like a pizza. → <input type="text" class="short-input" id="m2" placeholder="буква"> <br>
+            3. Can I have a drink? → <input type="text" class="short-input" id="m3" placeholder="буква"> &nbsp;
+            4. Would you like anything to drink? → <input type="text" class="short-input" id="m4" placeholder="буква"> <br>
+            5. Anything else? → <input type="text" class="short-input" id="m5" placeholder="буква"> &nbsp;
+            6. I'd like a lemonade, please. → <input type="text" class="short-input" id="m6" placeholder="буква"> <br>
+            7. Can I have some chips? → <input type="text" class="short-input" id="m7" placeholder="буква"> &nbsp;
+            8. Yes, please. → <input type="text" class="short-input" id="m8" placeholder="буква"> <br>
+            9. No, thank you. → <input type="text" class="short-input" id="m9" placeholder="буква"> &nbsp;
+            10. Great, thanks. → <input type="text" class="short-input" id="m10" placeholder="буква">
+        </div>
+        <div class="hint">
+            <strong>F</strong> – Я бы хотел лимонад, пожалуйста. &nbsp;
+            <strong>J</strong> – Отлично, спасибо. &nbsp;
+            <strong>A</strong> – Что бы вы хотели? <br>
+            <strong>I</strong> – Нет, спасибо. &nbsp;
+            <strong>D</strong> – Хотите что-то выпить? &nbsp;
+            <strong>G</strong> – Можно мне картошку? <br>
+            <strong>B</strong> – Я бы хотел пиццу. &nbsp;
+            <strong>E</strong> – Что-то ещё? &nbsp;
+            <strong>H</strong> – Да, пожалуйста. &nbsp;
+            <strong>C</strong> – Можно мне напиток?
+        </div>
+    </div>
+
+    <!-- ==================== ЗАДАНИЕ 2: GAP FILL ==================== -->
+    <div class="task">
+        <h2>📌 2. Complete the dialogue (fill in the gaps)</h2>
+        <p>
+            <strong>Waiter:</strong> (1) <input type="text" id="g1" placeholder="word" style="width:130px;"> would you like? <br>
+            <strong>Customer:</strong> (2) <input type="text" id="g2" placeholder="word" style="width:100px;"> like a vegetarian pizza, please. <br>
+            <strong>Waiter:</strong> Would you like (3) <input type="text" id="g3" placeholder="word" style="width:100px;"> to drink? <br>
+            <strong>Customer:</strong> (4) <input type="text" id="g4" placeholder="word" style="width:100px;"> I have a lemonade, please? <br>
+            <strong>Waiter:</strong> (5) <input type="text" id="g5" placeholder="word" style="width:100px;"> else? <br>
+            <strong>Customer:</strong> No, (6) <input type="text" id="g6" placeholder="word" style="width:100px;"> you. <br>
+            <strong>Waiter:</strong> Great, (7) <input type="text" id="g7" placeholder="word" style="width:100px;">. <br>
+            <strong>Customer:</strong> (8) <input type="text" id="g8" placeholder="word" style="width:100px;"> much is the pizza? <br>
+            <strong>Waiter:</strong> (9) <input type="text" id="g9" placeholder="word" style="width:100px;"> £8.00. <br>
+            <strong>Customer:</strong> (10) <input type="text" id="g10" placeholder="word" style="width:100px;"> you very much!
+        </p>
+        <div class="hint"><strong>What, I'd, anything, Can, Anything, thank, thanks, How, It's, Thank</strong></div>
+    </div>
+
+    <!-- ==================== ЗАДАНИЕ 3: CORRECT ORDER (без подсказки) ==================== -->
+    <div class="task">
+        <h2>📌 3. Put the dialogue in the correct order (1–8)</h2>
+        <div class="phrase-box">
+            <input type="text" class="short-input" id="o1" placeholder="№"> – I'd like a cola, please. <br>
+            <input type="text" class="short-input" id="o2" placeholder="№"> – What would you like? <br>
+            <input type="text" class="short-input" id="o3" placeholder="№"> – Great, thanks. <br>
+            <input type="text" class="short-input" id="o4" placeholder="№"> – Can I have a pepperoni pizza, please? <br>
+            <input type="text" class="short-input" id="o5" placeholder="№"> – Anything else? <br>
+            <input type="text" class="short-input" id="o6" placeholder="№"> – No, thank you. <br>
+            <input type="text" class="short-input" id="o7" placeholder="№"> – Would you like anything to drink? <br>
+            <input type="text" class="short-input" id="o8" placeholder="№"> – Yes, please.
+        </div>
+    </div>
+
+    <!-- ==================== ЗАДАНИЕ 4: GAP FILL (другой диалог) ==================== -->
+    <div class="task">
+        <h2>📌 4. Fill in the missing words in the dialogue</h2>
+        <p>
+            <strong>Waitress:</strong> Good afternoon! (1) <input type="text" id="f1" placeholder="word" style="width:100px;"> would you like to order? <br>
+            <strong>Tom:</strong> (2) <input type="text" id="f2" placeholder="word" style="width:100px;"> like a Margherita pizza, please. <br>
+            <strong>Waitress:</strong> (3) <input type="text" id="f3" placeholder="word" style="width:100px;"> you like anything to drink? <br>
+            <strong>Amy:</strong> (4) <input type="text" id="f4" placeholder="word" style="width:100px;"> I have a lemonade, please? <br>
+            <strong>Waitress:</strong> (5) <input type="text" id="f5" placeholder="word" style="width:100px;"> else? <br>
+            <strong>Tom:</strong> Yes, (6) <input type="text" id="f6" placeholder="word" style="width:100px;"> I have some chips, please? <br>
+            <strong>Waitress:</strong> Of course. (7) <input type="text" id="f7" placeholder="word" style="width:100px;"> that all? <br>
+            <strong>Amy:</strong> Yes, (8) <input type="text" id="f8" placeholder="word" style="width:100px;"> you. <br>
+            <strong>Waitress:</strong> Great, (9) <input type="text" id="f9" placeholder="word" style="width:100px;">. Your order will be ready soon. <br>
+            <strong>Tom:</strong> (10) <input type="text" id="f10" placeholder="word" style="width:100px;"> you very much!
+        </p>
+        <div class="hint"><strong>What, I'd, Would, Can, Anything, can, Is, thank, thanks, Thank</strong></div>
+    </div>
+
+    <!-- ==================== ЗАДАНИЕ 5: MATCH Q-A ==================== -->
+    <div class="task">
+        <h2>📌 5. Match the question with the correct answer</h2>
+        <div class="phrase-box">
+            <div class="match-line">
+                1. What would you like? → <input type="text" class="short-input" id="q1" placeholder="буква">
+            </div>
+            <div class="match-line">
+                2. Would you like anything to drink? → <input type="text" class="short-input" id="q2" placeholder="буква">
+            </div>
+            <div class="match-line">
+                3. Anything else? → <input type="text" class="short-input" id="q3" placeholder="буква">
+            </div>
+            <div class="match-line">
+                4. Can I have a pizza? → <input type="text" class="short-input" id="q4" placeholder="буква">
+            </div>
+            <div class="match-line">
+                5. How much is it? → <input type="text" class="short-input" id="q5" placeholder="буква">
+            </div>
+            <div class="match-line">
+                6. Is that all? → <input type="text" class="short-input" id="q6" placeholder="буква">
+            </div>
+            <div class="match-line">
+                7. Do you have milkshake? → <input type="text" class="short-input" id="q7" placeholder="буква">
+            </div>
+            <div class="match-line">
+                8. Can I have some chips? → <input type="text" class="short-input" id="q8" placeholder="буква">
+            </div>
+            <div class="match-line">
+                9. What's your favourite pizza? → <input type="text" class="short-input" id="q9" placeholder="буква">
+            </div>
+            <div class="match-line">
+                10. Are you ready to order? → <input type="text" class="short-input" id="q10" placeholder="буква">
+            </div>
+        </div>
+        <div class="hint">
+            <strong>G</strong> – Yes, we have strawberry milkshake. &nbsp;
+            <strong>A</strong> – Yes, I'd like a cola, please. <br>
+            <strong>E</strong> – It's £8.00. &nbsp;
+            <strong>H</strong> – My favourite is Margherita. &nbsp;
+            <strong>C</strong> – Yes, please. <br>
+            <strong>I</strong> – Yes, I'm ready. &nbsp;
+            <strong>B</strong> – I'd like a pepperoni pizza. &nbsp;
+            <strong>J</strong> – Yes, that's all, thanks. <br>
+            <strong>F</strong> – Yes, can I have some chips? &nbsp;
+            <strong>D</strong> – No, thank you.
+        </div>
+    </div>
+
+    <!-- ==================== КНОПКА ПРОВЕРКИ ==================== -->
+    <button class="btn" onclick="checkAnswers()">✅ Check Answers</button>
+
+    <!-- ==================== РЕЗУЛЬТАТ ==================== -->
+    <div class="result" id="resultBox">
+        <span id="scoreText"></span>
+    </div>
+
+</div>
+
+<script>
+    function checkAnswers() {
+        let correct = 0;
+        let total = 0;
+
+        // ---- ЗАДАНИЕ 1: Matching (10) ----
+        const matchAnswers = ['A','B','C','D','E','F','G','H','I','J'];
+        const matchIds = ['m1','m2','m3','m4','m5','m6','m7','m8','m9','m10'];
+        for (let i = 0; i < matchIds.length; i++) {
+            total++;
+            const val = document.getElementById(matchIds[i]).value.trim().toUpperCase();
+            if (val === matchAnswers[i]) correct++;
+        }
+
+        // ---- ЗАДАНИЕ 2: Gap fill (10) ----
+        const gapAnswers = ['What', 'I\'d', 'anything', 'Can', 'Anything', 'thank', 'thanks', 'How', 'It\'s', 'Thank'];
+        const gapIds = ['g1','g2','g3','g4','g5','g6','g7','g8','g9','g10'];
+        for (let i = 0; i < gapIds.length; i++) {
+            total++;
+            const val = document.getElementById(gapIds[i]).value.trim();
+            const normalize = (s) => s.replace(/['']/g, '').toLowerCase();
+            if (normalize(val) === normalize(gapAnswers[i])) correct++;
+        }
+
+        // ---- ЗАДАНИЕ 3: Correct order (8) ----
+        const orderAnswers = ['2','4','7','1','5','6','8','3'];
+        const orderIds = ['o1','o2','o3','o4','o5','o6','o7','o8'];
+        for (let i = 0; i < orderIds.length; i++) {
+            total++;
+            const val = document.getElementById(orderIds[i]).value.trim();
+            if (val === orderAnswers[i]) correct++;
+        }
+
+        // ---- ЗАДАНИЕ 4: Fill missing words (10) ----
+        const fillAnswers = ['What', 'I\'d', 'Would', 'Can', 'Anything', 'can', 'Is', 'thank', 'thanks', 'Thank'];
+        const fillIds = ['f1','f2','f3','f4','f5','f6','f7','f8','f9','f10'];
+        for (let i = 0; i < fillIds.length; i++) {
+            total++;
+            const val = document.getElementById(fillIds[i]).value.trim();
+            const normalize = (s) => s.replace(/['']/g, '').toLowerCase();
+            if (normalize(val) === normalize(fillAnswers[i])) correct++;
+        }
+
+        // ---- ЗАДАНИЕ 5: Match question-answer (10) ----
+        const matchQAnswers = ['B','A','D','C','E','J','G','F','H','I'];
+        const matchQIds = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','q10'];
+        for (let i = 0; i < matchQIds.length; i++) {
+            total++;
+            const val = document.getElementById(matchQIds[i]).value.trim().toUpperCase();
+            if (val === matchQAnswers[i]) correct++;
+        }
+
+        // ---- ВЫВОД РЕЗУЛЬТАТА ----
+        const resultBox = document.getElementById('resultBox');
+        const scoreText = document.getElementById('scoreText');
+
+        let emoji = '';
+        const percent = (correct / total) * 100;
+        if (percent === 100) emoji = '🏆🎉 Perfect!';
+        else if (percent >= 80) emoji = '🌟 Excellent!';
+        else if (percent >= 60) emoji = '💪 Good job!';
+        else if (percent >= 40) emoji = '📖 Keep trying!';
+        else emoji = '🔄 Let\'s review!';
+
+        scoreText.innerHTML = `
+            <span style="font-size:32px;">${emoji}</span><br>
+            Correct answers: <strong>${correct}</strong> out of <strong>${total}</strong>
+            <br><span style="font-size:16px; color:#2980b9;">${Math.round(percent)}%</span>
+        `;
+
+        resultBox.classList.add('show');
+        resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+</script>
+
+</body>
+</html>
