@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⭐ To Be – Interactive Worksheet</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f0ff 0%, #e8f4fd 100%);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 850px;
+            width: 100%;
+            background: white;
+            padding: 25px 30px;
+            border-radius: 50px;
+            box-shadow: 0 20px 60px rgba(142, 68, 173, 0.15);
+            border: 3px solid #9b59b6;
+        }
+        h1 {
+            text-align: center;
+            color: #8e44ad;
+            font-size: 30px;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        h1 span {
+            background: #f5eef8;
+            padding: 4px 16px;
+            border-radius: 30px;
+            font-size: 18px;
+            color: #6c3483;
+        }
+        h2 {
+            font-size: 18px;
+            color: #2c3e50;
+            border-bottom: 3px solid #9b59b6;
+            padding-bottom: 8px;
+            margin-top: 25px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .task {
+            background: #faf8ff;
+            padding: 18px 20px;
+            border-radius: 24px;
+            margin-bottom: 20px;
+            border-left: 6px solid #9b59b6;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            transition: 0.3s;
+        }
+        .task:hover {
+            box-shadow: 0 4px 16px rgba(142, 68, 173, 0.1);
+        }
+        .task.completed {
+            border-left-color: #2ecc71;
+            background: #f0faf5;
+        }
+        p {
+            font-size: 17px;
+            line-height: 2.2;
+            margin: 8px 0;
+        }
+        select {
+            padding: 7px 14px;
+            font-size: 16px;
+            border: 2px solid #d5dce0;
+            border-radius: 14px;
+            background: white;
+            cursor: pointer;
+            transition: 0.3s;
+            min-width: 100px;
+            font-weight: 500;
+        }
+        select:focus {
+            border-color: #9b59b6;
+            outline: none;
+            box-shadow: 0 0 0 4px #f0e6f5;
+        }
+        select.correct {
+            border-color: #2ecc71;
+            background: #eafaf1;
+        }
+        select.wrong {
+            border-color: #e74c3c;
+            background: #fdedec;
+        }
+        .btn-primary {
+            background: #9b59b6;
+            color: white;
+            border: none;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 14px 30px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 20px 0 10px 0;
+            box-shadow: 0 4px 0 #6c3483;
+            transition: 0.15s;
+            width: 100%;
+        }
+        .btn-primary:hover {
+            background: #8e44ad;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #6c3483;
+        }
+        .btn-primary:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #6c3483;
+        }
+        .btn-secondary {
+            background: #f5eef8;
+            color: #8e44ad;
+            border: 2px solid #9b59b6;
+            padding: 8px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+        .btn-secondary:hover {
+            background: #9b59b6;
+            color: white;
+        }
+        .result {
+            font-size: 22px;
+            font-weight: bold;
+            text-align: center;
+            padding: 18px;
+            background: #eafaf1;
+            border-radius: 30px;
+            border: 3px solid #2ecc71;
+            margin-top: 15px;
+            display: none;
+        }
+        .result.show {
+            display: block;
+        }
+        .hint-box {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-top: 8px;
+            background: #f4f6f7;
+            padding: 8px 14px;
+            border-radius: 14px;
+        }
+        .table-box {
+            background: linear-gradient(135deg, #f5eef8, #f0e6f5);
+            padding: 14px 20px;
+            border-radius: 20px;
+            font-size: 17px;
+            line-height: 2.2;
+            border: 2px solid #d2b4de;
+            text-align: center;
+            font-weight: 500;
+        }
+        .table-box .highlight {
+            background: #8e44ad;
+            color: white;
+            padding: 2px 14px;
+            border-radius: 20px;
+        }
+        .drag-zone {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 15px 20px;
+            background: linear-gradient(135deg, #f5eef8, #faf5ff);
+            border-radius: 20px;
+            border: 3px dashed #9b59b6;
+            min-height: 60px;
+            justify-content: center;
+            margin: 10px 0;
+        }
+        .drag-item {
+            background: linear-gradient(135deg, #8e44ad, #9b59b6);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 40px;
+            font-size: 19px;
+            font-weight: bold;
+            cursor: grab;
+            user-select: none;
+            transition: 0.25s;
+            box-shadow: 0 4px 10px rgba(142, 68, 173, 0.25);
+            display: inline-block;
+        }
+        .drag-item:active {
+            cursor: grabbing;
+            transform: scale(0.92);
+        }
+        .drag-item.placed {
+            background: #2ecc71;
+            cursor: default;
+            opacity: 0.6;
+            transform: scale(0.95);
+        }
+        .drag-item.wrong-placed {
+            background: #e74c3c;
+            cursor: default;
+            opacity: 0.6;
+            transform: scale(0.95);
+        }
+        .drop-zone {
+            display: inline-block;
+            min-width: 100px;
+            padding: 6px 14px;
+            border: 3px dashed #bdc3c7;
+            border-radius: 16px;
+            background: #f8f9fa;
+            text-align: center;
+            font-size: 16px;
+            color: #95a5a6;
+            transition: 0.25s;
+            min-height: 44px;
+            vertical-align: middle;
+            font-weight: 500;
+        }
+        .drop-zone.drag-over {
+            border-color: #9b59b6;
+            background: #f5eef8;
+            transform: scale(1.02);
+        }
+        .drop-zone.filled {
+            border-color: #2ecc71;
+            background: #eafaf1;
+            border-style: solid;
+            color: #2c3e50;
+        }
+        .drop-zone.filled-wrong {
+            border-color: #e74c3c;
+            background: #fdedec;
+            border-style: solid;
+            color: #2c3e50;
+        }
+        .score-bar {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin: 12px 0;
+        }
+        .score-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #ecf0f1;
+            border: 2px solid #bdc3c7;
+            transition: 0.3s;
+        }
+        .score-dot.correct {
+            background: #2ecc71;
+            border-color: #27ae60;
+        }
+        .score-dot.wrong {
+            background: #e74c3c;
+            border-color: #c0392b;
+        }
+        .question-row {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 6px 0;
+            font-size: 17px;
+        }
+        .choice-btn {
+            padding: 6px 18px;
+            border-radius: 30px;
+            border: 2px solid #d5dce0;
+            background: white;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 600;
+            transition: 0.2s;
+            color: #2c3e50;
+        }
+        .choice-btn:hover {
+            border-color: #9b59b6;
+            background: #f5eef8;
+            transform: scale(1.03);
+        }
+        .choice-btn.correct-choice {
+            background: #2ecc71;
+            border-color: #27ae60;
+            color: white;
+        }
+        .choice-btn.wrong-choice {
+            background: #e74c3c;
+            border-color: #c0392b;
+            color: white;
+        }
+        .choice-feedback {
+            font-size: 20px;
+            margin-left: 4px;
+        }
+        .match-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 0;
+            background: #faf8ff;
+            border-radius: 14px;
+            padding: 6px 12px;
+            margin-bottom: 4px;
+        }
+        .match-row select {
+            min-width: 120px;
+        }
+        .emoji-icon {
+            font-size: 28px;
+            margin-right: 4px;
+        }
+        .fun-fact {
+            background: #fff9e6;
+            border-radius: 16px;
+            padding: 8px 16px;
+            border-left: 4px solid #f1c40f;
+            margin-top: 8px;
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+        @media (max-width: 600px) {
+            .container { padding: 15px; }
+            select { min-width: 80px; font-size: 14px; }
+            .drag-item { font-size: 15px; padding: 6px 16px; }
+            .drop-zone { min-width: 70px; font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container" id="app">
+
+    <h1>
+        <span>⭐</span> To Be
+        <span>🎮 Interactive</span>
+    </h1>
+    <p style="text-align:center; color:#7f8c8d; font-size:16px;">
+        👋 Выбери ответ, перетащи слово и нажми <strong>«Check»</strong>!
+    </p>
+
+    <!-- ==================== ПОДСКАЗКА ==================== -->
+    <div class="task" style="border-left-color: #f1c40f; background: #fffef5;">
+        <h2 style="border-bottom-color: #f1c40f;">📖 Remember!</h2>
+        <div class="table-box">
+            <span class="emoji-icon">🙋</span> <strong>I</strong> → <span class="highlight">am</span> &nbsp;&nbsp;|&nbsp;&nbsp;
+            <span class="emoji-icon">👤</span> <strong>He / She / It</strong> → <span class="highlight">is</span> &nbsp;&nbsp;|&nbsp;&nbsp;
+            <span class="emoji-icon">👫</span> <strong>We / You / They</strong> → <span class="highlight">are</span>
+        </div>
+        <div class="fun-fact">
+            🎯 <strong>Запомни:</strong> I am, He is, She is, It is, We are, You are, They are!
+        </div>
+    </div>
+
+    <!-- ==================== ЗАДАНИЕ 1: ВЫПАДАЮЩИЕ СПИСКИ (10) ==================== -->
+    <div class="task" id="task1">
+        <h2>📌 1. Choose the correct form</h2>
+        <p style="font-size:15px; color:#7f8c8d;">⬇️ Выбери правильную форму глагола из списка:</p>
+        <div id="gapFill">
+            <div class="question-row"><span class="emoji-icon">🙋</span> 1. I <select id="s1"><option value="">—</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select> a student.</div>
+            <div class="question-row"><span class="emoji-icon">👩</span> 2. She <select id="s2"><option value="">—</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select> my friend.</div>
+            <div class="question-row"><span class="emoji-icon">👫</span> 3. We <select id="s3"><option value="">—</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select> happy.</div>
+            <div class="question-row"><span class="emoji-icon">👨</span> 4. He <select id="s4"><option value="">—</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select> a teacher.</div>
+            <div class="question-row"><span class="emoji-icon">👫</span> 5. They <select id="s5"><option value="">—</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select> at school.</div>
+            <div class="question-row"><span class="emoji-icon">👋</span> 6. You <select id="s6"><option value="">—</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select> my best friend.</div>
+            <div class="question-row"><span class="emoji-icon">🐶</span> 7. It <select id="s7"><option value="">—</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select> a big dog.</div>
+            <div class="question-row"><span class="emoji-icon">🌍</span> 8. I <select id="s8"><option value="">—</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select> from Russia.</div>
+            <div class="question-row"><span class="emoji-icon">👨‍👩‍👦</span> 9. My parents <select id="s9"><option value="">—</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select> at home.</div>
+            <div class="question-row"><span class="emoji-icon">📚</span> 10. This <select id="s10"><option value="">—</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select> my favourite book.</div>
+        </div>
+    </div>
+
+    <!-- ==================== ЗАДАНИЕ 2: DRAG & DROP С КНОПКАМИ (5) ==================== -->
+    <div class="task" id="task2">
+        <h2>📌 2. Drag & Drop <span style="font-size:14px; font-weight:400; color:#7f8c8d;">(перетащи или нажми на кнопку)</span></h2>
+        <p style="font-size:15px; color:#7f8c8d;">Перетащи слово в пустое место или нажми на кнопку:</p>
+        
+        <!-- Слова для перетаскивания -->
+        <div class="drag-zone" id="dragContainer">
+            <div class="drag-item" draggable="true" data-word="am" id="drag-am">am</div>
+            <div class="drag-item" draggable="true" data-word="is" id="drag-is">is</div>
+            <div class="drag-item" draggable="true" data-word="are" id="drag-are">are</div>
+        </div>
+
+        <!-- Места для вставки -->
+        <div style="margin-top:15px;">
+            <div class="question-row"><span class="emoji-icon">🙋</span> 1. I <span class="drop-zone" id="drop1" data-answer="am">⬇️ drop here</span> a student.</div>
+            <div class="question-row"><span class="emoji-icon">👩</span> 2. She <span class="drop-zone" id="drop2" data-answer="is">⬇️ drop here</span> my friend.</div>
+            <div class="question-row"><span class="emoji-icon">👫</span> 3. We <span class="drop-zone" id="drop3" data-answer="are">⬇️ drop here</span> happy.</div>
+            <div class="question-row"><span class="emoji-icon">👨</span> 4. He <span class="drop-zone" id="drop4" data-answer="is">⬇️ drop here</span> a teacher.</div>
+            <div class="question-row"><span class="emoji-icon">👫</span> 5. They <span class="drop-zone" id="drop5" data-answer="are">⬇️ drop here</span> at school.</div>
+        </div>
+
+        <!-- ДОПОЛНИТЕЛЬНЫЕ КНОПКИ ДЛЯ ЗАДАНИЯ 2 -->
+        <div style="margin-top:12px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+            <button class="btn-secondary" onclick="fillDrop('am')">🔵 Вставить am</button>
+            <button class="btn-secondary" onclick="fillDrop('is')">🟣 Вставить is</button>
+            <button class="btn-secondary" onclick="fillDrop('are')">🟢 Вставить are</button>
+            <button class="btn-secondary" onclick="resetDrag()" style="border-color:#e74c3c; color:#e74c3c;">🔄 Сбросить</button>
+        </div>
+        <div class="fun-fact" style="margin-top:8px;">
+            💡 <strong>Подсказка:</strong> Нажми на кнопку со словом, и оно появится в первом пустом месте!
+        </div>
+    </div>
+
+    <!-- ==================== ЗАДАНИЕ 3: ВЫБОР ПРАВИЛЬНОГО (8) ==================== -->
+    <div class="task" id="task3">
+        <h2>📌 3. Choose the correct answer</h2>
+        <p style="font-size:15px; color:#7f8c8d;">👆 Кликни на правильный вариант:</p>
+        <div id="choiceQuiz">
+            <div class="question-row"><span class="emoji-icon">👩</span> 1. She ___ a doctor. 
+                <button class="choice-btn" data-q="1" data-answer="A">A) is</button>
+                <button class="choice-btn" data-q="1" data-answer="B">B) are</button>
+                <span class="choice-feedback" id="fb1"></span>
+            </div>
+            <div class="question-row"><span class="emoji-icon">👫</span> 2. We ___ happy. 
+                <button class="choice-btn" data-q="2" data-answer="B">A) is</button>
+                <button class="choice-btn" data-q="2" data-answer="A">B) are</button>
+                <span class="choice-feedback" id="fb2"></span>
+            </div>
+            <div class="question-row"><span class="emoji-icon">🙋</span> 3. I ___ a student. 
+                <button class="choice-btn" data-q="3" data-answer="A">A) am</button>
+                <button class="choice-btn" data-q="3" data-answer="B">B) is</button>
+                <span class="choice-feedback" id="fb3"></span>
+            </div>
+            <div class="question-row"><span class="emoji-icon">👫</span> 4. They ___ at school. 
+                <button class="choice-btn" data-q="4" data-answer="B">A) is</button>
+                <button class="choice-btn" data-q="4" data-answer="A">B) are</button>
+                <span class="choice-feedback" id="fb4"></span>
+            </div>
+            <div class="question-row"><span class="emoji-icon">🐱</span> 5. It ___ a cat. 
+                <button class="choice-btn" data-q="5" data-answer="A">A) is</button>
+                <button class="choice-btn" data-q="5" data-answer="B">B) are</button>
+                <span class="choice-feedback" id="fb5"></span>
+            </div>
+            <div class="question-row"><span class="emoji-icon">👋</span> 6. You ___ my friend. 
+                <button class="choice-btn" data-q="6" data-answer="B">A) is</button>
+                <button class="choice-btn" data-q="6" data-answer="A">B) are</button>
+                <span class="choice-feedback" id="fb6"></span>
+            </div>
+            <div class="question-row"><span class="emoji-icon">👨</span> 7. He ___ a good student. 
+                <button class="choice-btn" data-q="7" data-answer="A">A) is</button>
+                <button class="choice-btn" data-q="7" data-answer="B">B) are</button>
+                <span class="choice-feedback" id="fb7"></span>
+            </div>
+            <div class="question-row"><span class="emoji-icon">👨‍👩‍👦</span> 8. My parents ___ at home. 
+                <button class="choice-btn" data-q="8" data-answer="B">A) is</button>
+                <button class="choice-btn" data-q="8" data-answer="A">B) are</button>
+                <span class="choice-feedback" id="fb8"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ЗАДАНИЕ 4: СОЕДИНИ ПРАВИЛЬНО (5) ==================== -->
+    <div class="task" id="task4">
+        <h2>📌 4. Match the subject with the correct verb</h2>
+        <p style="font-size:15px; color:#7f8c8d;">🔗 Соедини местоимение с правильной формой глагола:</p>
+        <div class="match-row"><span class="emoji-icon">🙋</span> I → <select id="m1"><option value="">—</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select> <span class="match-feedback" id="mf1"></span></div>
+        <div class="match-row"><span class="emoji-icon">👩</span> She → <select id="m2"><option value="">—</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select> <span class="match-feedback" id="mf2"></span></div>
+        <div class="match-row"><span class="emoji-icon">👫</span> We → <select id="m3"><option value="">—</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select> <span class="match-feedback" id="mf3"></span></div>
+        <div class="match-row"><span class="emoji-icon">👨</span> He → <select id="m4"><option value="">—</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select> <span class="match-feedback" id="mf4"></span></div>
+        <div class="match-row"><span class="emoji-icon">👫</span> They → <select id="m5"><option value="">—</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select> <span class="match-feedback" id="mf5"></span></div>
+    </div>
+
+    <!-- ==================== ЗАДАНИЕ 5: ВСТАВЬ ПРАВИЛЬНОЕ СЛОВО (5) ==================== -->
+    <div class="task" id="task5">
+        <h2>📌 5. Choose the right word</h2>
+        <p style="font-size:15px; color:#7f8c8d;">✅ Выбери правильное слово для каждого предложения:</p>
+        <div class="question-row"><span class="emoji-icon">🐶</span> My dog ___ friendly. → <select id="w1"><option value="">—</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select> <span class="w-feedback" id="wf1"></span></div>
+        <div class="question-row"><span class="emoji-icon">👫</span> My friends ___ nice. → <select id="w2"><option value="">—</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select> <span class="w-feedback" id="wf2"></span></div>
+        <div class="question-row"><span class="emoji-icon">🙋</span> I ___ happy today. → <select id="w3"><option value="">—</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select> <span class="w-feedback" id="wf3"></span></div>
+        <div class="question-row"><span class="emoji-icon">📚</span> This book ___ interesting. → <select id="w4"><option value="">—</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select> <span class="w-feedback" id="wf4"></span></div>
+        <div class="question-row"><span class="emoji-icon">🏠</span> You ___ at home. → <select id="w5"><option value="">—</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select> <span class="w-feedback" id="wf5"></span></div>
+    </div>
+
+    <!-- ==================== КНОПКА ПРОВЕРКИ ==================== -->
+    <button class="btn-primary" onclick="checkAll()">✅ Check All Answers</button>
+
+    <!-- ==================== РЕЗУЛЬТАТ ==================== -->
+    <div class="result" id="resultBox">
+        <span id="scoreText"></span>
+        <div class="score-bar" id="scoreBar"></div>
+    </div>
+
+</div>
+
+<script>
+    // ============================================================
+    //  ЗАДАНИЕ 2: DRAG & DROP
+    // ============================================================
+    const dragItems = document.querySelectorAll('.drag-item');
+    const dropZones = document.querySelectorAll('.drop-zone');
+    let draggedWord = null;
+
+    dragItems.forEach(item => {
+        item.addEventListener('dragstart', function(e) {
+            draggedWord = this.dataset.word;
+            this.style.opacity = '0.5';
+        });
+        item.addEventListener('dragend', function(e) {
+            this.style.opacity = '1';
+        });
+    });
+
+    dropZones.forEach(zone => {
+        zone.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.classList.add('drag-over');
+        });
+        zone.addEventListener('dragleave', function(e) {
+            this.classList.remove('drag-over');
+        });
+        zone.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.classList.remove('drag-over');
+            if (!draggedWord) return;
+            placeWordInDrop(this, draggedWord);
+            draggedWord = null;
+        });
+    });
+
+    function placeWordInDrop(zone, word) {
+        // Если уже есть слово в зоне, возвращаем его
+        if (zone.dataset.filled === 'true') {
+            const oldWord = zone.textContent.trim();
+            const dragItem = document.querySelector(`.drag-item[data-word="${oldWord}"]`);
+            if (dragItem) {
+                dragItem.classList.remove('placed', 'wrong-placed');
+                dragItem.style.display = 'inline-block';
+            }
+        }
+        const dragItem = document.querySelector(`.drag-item[data-word="${word}"]`);
+        if (!dragItem) return;
+        const isCorrect = (word === zone.dataset.answer);
+        zone.textContent = word;
+        zone.dataset.filled = 'true';
+        zone.dataset.correct = isCorrect ? 'true' : 'false';
+        if (isCorrect) {
+            zone.classList.add('filled');
+            zone.classList.remove('filled-wrong');
+            dragItem.classList.add('placed');
+            dragItem.classList.remove('wrong-placed');
+        } else {
+            zone.classList.add('filled-wrong');
+            zone.classList.remove('filled');
+            dragItem.classList.add('wrong-placed');
+            dragItem.classList.remove('placed');
+        }
+        dragItem.style.display = 'none';
+    }
+
+    // ДОПОЛНИТЕЛЬНЫЕ КНОПКИ ДЛЯ ЗАДАНИЯ 2
+    function fillDrop(word) {
+        // Находим первую пустую зону
+        for (let zone of dropZones) {
+            if (zone.dataset.filled !== 'true') {
+                placeWordInDrop(zone, word);
+                return;
+            }
+        }
+        // Если все зоны заполнены, показываем сообщение
+        alert('🎯 Все места уже заполнены! Нажми «Сбросить», чтобы попробовать снова.');
+    }
+
+    function resetDrag() {
+        dropZones.forEach(zone => {
+            const answer = zone.dataset.answer;
+            zone.textContent = '⬇️ drop here';
+            zone.dataset.filled = 'false';
+            zone.dataset.correct = 'false';
+            zone.classList.remove('filled', 'filled-wrong');
+        });
+        dragItems.forEach(item => {
+            item.style.display = 'inline-block';
+            item.classList.remove('placed', 'wrong-placed');
+        });
+        document.querySelectorAll('.drag-item').forEach(el => el.style.opacity = '1');
+    }
+
+    // ============================================================
+    //  ЗАДАНИЕ 3: КНОПКИ ВЫБОРА
+    // ============================================================
+    document.querySelectorAll('.choice-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const q = this.dataset.q;
+            const answer = this.dataset.answer;
+            const feedback = document.getElementById(`fb${q}`);
+            const siblings = this.parentElement.querySelectorAll('.choice-btn');
+            siblings.forEach(b => {
+                b.classList.remove('correct-choice', 'wrong-choice');
+            });
+            const isCorrect = (answer === 'A');
+            if (isCorrect) {
+                this.classList.add('correct-choice');
+                feedback.textContent = ' ✅';
+                feedback.style.color = '#2ecc71';
+                this.dataset.checked = 'correct';
+            } else {
+                this.classList.add('wrong-choice');
+                feedback.textContent = ' ❌';
+                feedback.style.color = '#e74c3c';
+                this.dataset.checked = 'wrong';
+                siblings.forEach(b => {
+                    if (b.dataset.answer === 'A') {
+                        b.classList.add('correct-choice');
+                    }
+                });
+            }
+        });
+    });
+
+    // ============================================================
+    //  ЗАДАНИЕ 4: МГНОВЕННАЯ ПРОВЕРКА
+    // ============================================================
+    const matchAnswers = {
+        m1: 'am', m2: 'is', m3: 'are', m4: 'is', m5: 'are'
+    };
+    document.querySelectorAll('#task4 select').forEach(select => {
+        select.addEventListener('change', function() {
+            const id = this.id;
+            const feedback = document.getElementById(`mf${id.slice(1)}`);
+            const val = this.value;
+            if (val === '') {
+                feedback.textContent = '';
+                this.style.borderColor = '#d5dce0';
+                this.style.background = 'white';
+                return;
+            }
+            if (val === matchAnswers[id]) {
+                feedback.textContent = ' ✅';
+                feedback.style.color = '#2ecc71';
+                this.style.borderColor = '#2ecc71';
+                this.style.background = '#eafaf1';
+            } else {
+                feedback.textContent = ' ❌';
+                feedback.style.color = '#e74c3c';
+                this.style.borderColor = '#e74c3c';
+                this.style.background = '#fdedec';
+            }
+        });
+    });
+
+    // ============================================================
+    //  ЗАДАНИЕ 5: МГНОВЕННАЯ ПРОВЕРКА
+    // ============================================================
+    const wordAnswers = {
+        w1: 'is', w2: 'are', w3: 'am', w4: 'is', w5: 'are'
+    };
+    document.querySelectorAll('#task5 select').forEach(select => {
+        select.addEventListener('change', function() {
+            const id = this.id;
+            const feedback = document.getElementById(`wf${id.slice(1)}`);
+            const val = this.value;
+            if (val === '') {
+                feedback.textContent = '';
+                this.style.borderColor = '#d5dce0';
+                this.style.background = 'white';
+                return;
+            }
+            if (val === wordAnswers[id]) {
+                feedback.textContent = ' ✅';
+                feedback.style.color = '#2ecc71';
+                this.style.borderColor = '#2ecc71';
+                this.style.background = '#eafaf1';
+            } else {
+                feedback.textContent = ' ❌';
+                feedback.style.color = '#e74c3c';
+                this.style.borderColor = '#e74c3c';
+                this.style.background = '#fdedec';
+            }
+        });
+    });
+
+    // ============================================================
+    //  ЗАДАНИЕ 1: МГНОВЕННАЯ ПРОВЕРКА
+    // ============================================================
+    const gapAnswers = {
+        s1: 'am', s2: 'is', s3: 'are', s4: 'is', s5: 'are',
+        s6: 'are', s7: 'is', s8: 'am', s9: 'are', s10: 'is'
+    };
+    document.querySelectorAll('#task1 select').forEach(select => {
+        select.addEventListener('change', function() {
+            const id = this.id;
+            const val = this.value;
+            if (val === '') {
+                this.style.borderColor = '#d5dce0';
+                this.style.background = 'white';
+                this.classList.remove('correct', 'wrong');
+                return;
+            }
+            if (val === gapAnswers[id]) {
+                this.style.borderColor = '#2ecc71';
+                this.style.background = '#eafaf1';
+                this.classList.add('correct');
+                this.classList.remove('wrong');
+            } else {
+                this.style.borderColor = '#e74c3c';
+                this.style.background = '#fdedec';
+                this.classList.add('wrong');
+                this.classList.remove('correct');
+            }
+        });
+    });
+
+    // ============================================================
+    //  ОБЩАЯ ПРОВЕРКА
+    // ============================================================
+    function checkAll() {
+        let correct = 0;
+        let total = 0;
+
+        // ---- ЗАДАНИЕ 1 (10) ----
+        for (const [id, answer] of Object.entries(gapAnswers)) {
+            total++;
+            const select = document.getElementById(id);
+            if (select && select.value === answer) correct++;
+        }
+
+        // ---- ЗАДАНИЕ 2: Drag & Drop (5) ----
+        document.querySelectorAll('.drop-zone').forEach(zone => {
+            total++;
+            if (zone.dataset.correct === 'true') correct++;
+        });
+
+        // ---- ЗАДАНИЕ 3: Choice (8) ----
+        document.querySelectorAll('.choice-btn').forEach(btn => {
+            if (btn.dataset.answer === 'A') {
+                total++;
+                if (btn.dataset.checked === 'correct') correct++;
+            }
+        });
+
+        // ---- ЗАДАНИЕ 4: Match (5) ----
+        for (const [id, answer] of Object.entries(matchAnswers)) {
+            total++;
+            const select = document.getElementById(id);
+            if (select && select.value === answer) correct++;
+        }
+
+        // ---- ЗАДАНИЕ 5: Word choice (5) ----
+        for (const [id, answer] of Object.entries(wordAnswers)) {
+            total++;
+            const select = document.getElementById(id);
+            if (select && select.value === answer) correct++;
+        }
+
+        // ---- РЕЗУЛЬТАТ ----
+        const resultBox = document.getElementById('resultBox');
+        const scoreText = document.getElementById('scoreText');
+        const scoreBar = document.getElementById('scoreBar');
+
+        let emoji = '';
+        const percent = (correct / total) * 100;
+        if (percent === 100) emoji = '🏆🎉 Perfect!';
+        else if (percent >= 80) emoji = '🌟 Excellent!';
+        else if (percent >= 60) emoji = '💪 Good job!';
+        else if (percent >= 40) emoji = '📖 Keep trying!';
+        else emoji = '🔄 Let\'s review!';
+
+        scoreText.innerHTML = `
+            <span style="font-size:36px;">${emoji}</span><br>
+            Правильных ответов: <strong>${correct}</strong> из <strong>${total}</strong>
+            <br><span style="font-size:18px; color:#8e44ad;">${Math.round(percent)}%</span>
+        `;
+
+        scoreBar.innerHTML = '';
+        for (let i = 0; i < total; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'score-dot';
+            if (i < correct) {
+                dot.classList.add('correct');
+            } else {
+                dot.classList.add('wrong');
+            }
+            scoreBar.appendChild(dot);
+        }
+
+        resultBox.classList.add('show');
+        resultBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+
+    // Инициализация
+    document.addEventListener('DOMContentLoaded', function() {
+        resetDrag();
+    });
+</script>
+
+</body>
+</html>
